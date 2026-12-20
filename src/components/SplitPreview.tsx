@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Download, FileText, ArrowLeft, CheckCircle } from 'lucide-react';
+import { Download, FileText, ArrowLeft } from 'lucide-react';
 import { ConversionResult } from '../types.ts';
 import { PdfViewer } from './PdfViewer.tsx';
 import { MarkdownEditor } from './MarkdownEditor.tsx';
@@ -108,10 +108,6 @@ export const SplitPreview: React.FC<SplitPreviewProps> = ({
         {/* Status badges and Export trigger */}
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2 text-xs">
-            <span className="flex items-center gap-1 text-emerald-400 font-mono bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">
-              <CheckCircle className="w-3 h-3" />
-              {Math.round(currentResult.fidelityRatio * 100)}% Treue
-            </span>
             <span className="text-slate-400 hidden sm:inline">
               {currentResult.totalPages} {currentResult.totalPages === 1 ? 'Seite' : 'Seiten'}
             </span>

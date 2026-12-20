@@ -116,12 +116,6 @@ export const QueueView: React.FC<QueueViewProps> = ({
                 </div>
 
                 <div className="flex items-center gap-3 shrink-0">
-                  {item.result && (
-                    <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-mono border border-emerald-500/20">
-                      {Math.round(item.result.fidelityRatio * 100)}% Treue
-                    </span>
-                  )}
-
                   {!['completed', 'error', 'cancelled'].includes(item.status) && (
                     <button
                       onClick={() => onCancelItem(item.id)}
