@@ -1,0 +1,23 @@
+[package]
+name = "pdftomd-app"
+version = "0.1.0"
+description = "High-fidelity PDF to Markdown desktop converter"
+edition = "2021"
+
+[lib]
+name = "pdftomd_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.1", features = [] }
+
+[dependencies]
+tauri = { version = "2.2", features = [] }
+tauri-plugin-dialog = "2.2"
+tauri-plugin-fs = "2.2"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["full"] }
+pdf2md-core = { path = "../crates/pdf2md-core" }
+base64 = "0.22"
+zip = { version = "2.1", default-features = false, features = ["deflate"] }
